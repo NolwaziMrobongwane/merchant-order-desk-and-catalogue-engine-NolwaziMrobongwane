@@ -4,7 +4,7 @@ import com.paynestsystem.domain.Transaction;
 import java.util.Set;
 
 /**
- * Shared placeholder for payment providers (Capstone 3 — extend with real behavior).
+ * Shared behaviour for payment providers (Capstone 4).
  */
 public abstract class BasePaymentProvider implements PaymentProvider {
 
@@ -14,7 +14,7 @@ public abstract class BasePaymentProvider implements PaymentProvider {
 
     public BasePaymentProvider(String name, Set<String> supportedBanks) {
         this.name = name;
-        this.supportedBanks = supportedBanks;
+        this.supportedBanks = Set.copyOf(supportedBanks);
         this.available = true;
     }
 
@@ -25,7 +25,7 @@ public abstract class BasePaymentProvider implements PaymentProvider {
 
     @Override
     public boolean supportsBank(String bank) {
-        return this.supportedBanks.contains(bank);
+        return supportedBanks.contains(bank);
     }
 
     @Override
@@ -37,6 +37,14 @@ public abstract class BasePaymentProvider implements PaymentProvider {
         this.available = available;
     }
 
+    /**
+     * Simulates successful processing when the provider
+     * is available and supports the transaction's bank.
+     */
     @Override
-    public abstract boolean process(Transaction transaction);
+    public boolean process(Transaction transaction) {
+        return transaction != null
+                && isAvailable()
+                && supportsBank(transaction.getBank());
+    }
 }
