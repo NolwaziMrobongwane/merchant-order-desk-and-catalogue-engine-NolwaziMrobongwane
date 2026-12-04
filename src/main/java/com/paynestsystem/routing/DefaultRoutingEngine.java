@@ -57,8 +57,8 @@ public class DefaultRoutingEngine implements RoutingEngine {
             if (rule instanceof AmountRoutingRule) {
                 appliedRules.add(rule.getName());
                 preferredProvider = rule.matches(transaction)
-                        ? "Provider A"
-                        : "Provider B";
+                        ? config.getLowAmountProvider()
+                        : config.getHighAmountProvider();
                 PaymentProvider provider =
                         findEligibleProvider(preferredProvider, bank);
 

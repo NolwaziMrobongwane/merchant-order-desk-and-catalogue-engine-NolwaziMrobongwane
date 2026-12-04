@@ -14,6 +14,8 @@ public class RoutingConfig {
     private List<String> providerPriority;
     private Map<String, BigDecimal> thresholds;
     private Map<String, Set<String>> supportedBanks;
+    private String lowAmountProvider = "Provider A";
+    private String highAmountProvider = "Provider B";
 
     public RoutingConfig() {
         this.providerPriority = List.of("Provider A", "Provider B");
@@ -51,5 +53,20 @@ public class RoutingConfig {
     }
     public void setSupportedBanks(Map<String, Set<String>> supportedBanks) {
         this.supportedBanks = supportedBanks != null ? new HashMap<>(supportedBanks) : new HashMap<>();
+    }
+    public String getLowAmountProvider() {
+        return lowAmountProvider;
+    }
+
+    public void setLowAmountProvider(String lowAmountProvider) {
+        this.lowAmountProvider = lowAmountProvider;
+    }
+
+    public String getHighAmountProvider() {
+        return highAmountProvider;
+    }
+
+    public void setHighAmountProvider(String highAmountProvider) {
+        this.highAmountProvider = highAmountProvider;
     }
 }
