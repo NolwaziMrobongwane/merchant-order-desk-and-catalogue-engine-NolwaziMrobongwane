@@ -15,4 +15,9 @@ public abstract class AbstractRoutingRule implements RoutingRule {
     public int priority() {
         return priority;
     }
+
+    @Override
+    public String getName() {
+        return getClass().getSimpleName();
+    }
 }

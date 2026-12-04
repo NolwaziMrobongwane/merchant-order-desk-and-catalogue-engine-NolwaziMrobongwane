@@ -19,4 +19,14 @@ public interface PaymentProvider {
      * @return true if this provider is currently available for routing
      */
     boolean isAvailable();
+
+    /**
+     * Returns the name of the payment provider.
+     */
+    String getName();
+
+    /**
+     * Checks whether the provider supports the bank.
+     */
+    boolean supportsBank(String bank);
 }

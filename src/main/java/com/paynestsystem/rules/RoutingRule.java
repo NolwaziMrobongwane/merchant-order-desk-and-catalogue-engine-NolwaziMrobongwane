@@ -2,6 +2,7 @@ package com.paynestsystem.rules;
 
 import com.paynestsystem.domain.Transaction;
 
+
 /**
  * A rule that may influence which payment provider is selected (Capstone 3).
  */
@@ -19,4 +20,9 @@ public interface RoutingRule {
      * @return priority value for ordering rules
      */
     int priority();
+
+    /**
+     * Returns the rule name for audit purposes.
+     */
+    String getName();
 }

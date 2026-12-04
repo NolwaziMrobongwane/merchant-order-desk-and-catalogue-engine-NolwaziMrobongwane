@@ -1,7 +1,8 @@
 package com.paynestsystem.risk;
 
 /**
- * Coarse risk classification for a transaction (Capstone 3 — students implement criteria).
+ * Defined the possible transaction risk
+ * classifications
  */
 public enum RiskLevel {
     LOW,

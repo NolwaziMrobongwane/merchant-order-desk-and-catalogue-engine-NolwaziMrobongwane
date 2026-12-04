@@ -1,13 +1,11 @@
 package com.paynestsystem.routing;
 
 import com.paynestsystem.providers.PaymentProvider;
-
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
- * Result of a routing decision: which provider was chosen and why (Capstone 3 skeleton).
+ * Stores the outcome of a payment routing decision
+ * for auditing and reporting
  */
 public class RouteDecision {
 
@@ -24,8 +22,8 @@ public class RouteDecision {
         this.selectedProvider = selectedProvider;
         this.reason = reason;
         this.appliedRules = appliedRules != null
-                ? new ArrayList<>(appliedRules)
-                : new ArrayList<>();
+                ? List.copyOf(appliedRules)
+                : List.of();
         this.fallbackUsed = fallbackUsed;
     }
 
@@ -38,7 +36,7 @@ public class RouteDecision {
     }
 
     public List<String> getAppliedRules() {
-        return Collections.unmodifiableList(appliedRules);
+        return appliedRules;
     }
 
     public boolean isFallbackUsed() {
