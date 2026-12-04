@@ -16,9 +16,19 @@ public class RoutingConfig {
     private Map<String, Set<String>> supportedBanks;
 
     public RoutingConfig() {
-        this.providerPriority = List.of();
+        this.providerPriority = List.of("Provider A", "Provider B");
+
         this.thresholds = new HashMap<>();
+        thresholds.put("lowAmountThreshold", new BigDecimal("1000.00"));
+        thresholds.put("mediumRiskThreshold", new BigDecimal("5000.00"));
+        thresholds.put("highRiskThreshold", new BigDecimal("20000.00"));
+
         this.supportedBanks = new HashMap<>();
+        supportedBanks.put("Provider A",
+                Set.of("Capitec", "FNB", "Standard Bank"));
+
+        supportedBanks.put("Provider B",
+                Set.of("Capitec", "ABSA", "Standard Bank"));
     }
 
     public List<String> getProviderPriority() {
